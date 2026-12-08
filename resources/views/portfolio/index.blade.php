@@ -24,7 +24,7 @@
                 <img
                     src="{{ $profile->avatar_url }}"
                     alt="{{ $profile->full_name }}"
-                    class="h-9 w-9 rounded-xl border border-emerald-500/40 object-cover transition group-hover:border-emerald-400"
+                    class="h-9 w-9 rounded-xl border border-emerald-500/40 object-cover object-[64%_22%] transition group-hover:border-emerald-400"
                 >
                 <div class="leading-tight">
                     <div class="font-display text-sm font-bold tracking-tight text-white">
@@ -187,7 +187,7 @@
                             <img
                                 src="{{ $profile->avatar_url }}"
                                 alt="{{ $profile->full_name }}"
-                                class="h-24 w-24 rounded-2xl border-2 border-emerald-400/50 object-cover shadow-lg shadow-emerald-950/60"
+                                class="h-24 w-24 rounded-2xl border-2 border-emerald-400/50 object-cover object-[64%_22%] shadow-lg shadow-emerald-950/60"
                             >
                             <span class="absolute -right-1 -bottom-1 flex h-4 w-4">
                                 <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>

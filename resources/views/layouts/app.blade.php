@@ -4,6 +4,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Portfolio cá nhân của Đặng Minh Trí (Tri Dang) — Đam mê Code, Bảo mật và An ninh mạng.">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3">
+    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico?v=3">
+    <link rel="apple-touch-icon" href="/images/avt.jpg?v=3">
     <title>@yield('title', 'Tri Dang — Đặng Minh Trí | Code & Cybersecurity Portfolio')</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
