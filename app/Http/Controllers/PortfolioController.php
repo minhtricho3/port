@@ -3,10 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Profile;
-use App\Models\Project;
 use Database\Seeders\PortfolioSeeder;
-use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class PortfolioController extends Controller
@@ -20,7 +17,30 @@ class PortfolioController extends Controller
             $profile = Profile::firstOrFail();
         }
 
-        $projects = Project::latest()->get();
+        $projects = [
+            [
+                'code' => '01',
+                'title' => 'SunnyCloud',
+                'category' => 'Game Hosting & VPS',
+                'status' => 'Đang phát triển lại',
+                'status_type' => 'rebuilding',
+                'description' => 'Cung cấp dịch vụ hosting Minecraft hiệu năng cao và VPS giá rẻ, tối ưu độ trễ thấp cùng hệ thống quản lý dễ sử dụng.',
+                'tags' => ['Minecraft Hosting', 'VPS Giá Rẻ', 'Anti-DDoS', 'Pterodactyl'],
+                'url' => null,
+                'button_label' => 'Đang phát triển lại',
+            ],
+            [
+                'code' => '02',
+                'title' => 'STACloud',
+                'category' => 'Personal & Business Hosting',
+                'status' => 'Đang hoạt động',
+                'status_type' => 'live',
+                'description' => 'Cung cấp dịch vụ hosting ổn định, bảo mật cao dành cho cá nhân và doanh nghiệp với hạ tầng tốc độ cao và hỗ trợ tận tâm.',
+                'tags' => ['Web Hosting', 'Cá nhân & Doanh nghiệp', 'SSL Miễn phí', 'High Uptime'],
+                'url' => 'https://stacloud.eu.cc',
+                'button_label' => 'Truy cập STACloud',
+            ],
+        ];
 
         $skills = [
             [
@@ -76,89 +96,5 @@ class PortfolioController extends Controller
             'skills',
             'focusAreas'
         ));
-    }
-
-    public function updateProfile(Request $request): RedirectResponse
-    {
-        $validated = $request->validate([
-            'full_name' => ['required', 'string', 'max:100'],
-            'display_name' => ['required', 'string', 'max:80'],
-            'birthday' => ['required', 'string', 'max:40'],
-            'headline' => ['required', 'string', 'max:140'],
-            'status_text' => ['required', 'string', 'max:120'],
-            'location' => ['nullable', 'string', 'max:80'],
-            'bio' => ['required', 'string', 'max:1000'],
-            'hobbies_text' => ['required', 'string', 'max:500'],
-        ]);
-
-        $hobbies = collect(explode(',', $validated['hobbies_text']))
-            ->map(fn (string $item) => trim($item))
-            ->filter()
-            ->values()
-            ->all();
-
-        $profile = Profile::firstOrFail();
-        $profile->update([
-            'full_name' => $validated['full_name'],
-            'display_name' => $validated['display_name'],
-            'birthday' => $validated['birthday'],
-            'headline' => $validated['headline'],
-            'status_text' => $validated['status_text'],
-            'location' => $validated['location'] ?: 'Việt Nam',
-            'bio' => $validated['bio'],
-            'hobbies' => $hobbies,
-        ]);
-
-        return redirect()
-            ->route('portfolio.index')
-            ->with('success', 'Đã cập nhật thông tin hồ sơ!');
-    }
-
-    public function storeProject(Request $request): RedirectResponse
-    {
-        $validated = $request->validate([
-            'title' => ['required', 'string', 'max:120'],
-            'category' => ['required', 'string', 'max:60'],
-            'description' => ['required', 'string', 'max:600'],
-            'tech_stack_text' => ['required', 'string', 'max:255'],
-            'github_url' => ['nullable', 'url', 'max:255'],
-            'demo_url' => ['nullable', 'url', 'max:255'],
-        ], [
-            'title.required' => 'Vui lòng nhập tên dự án.',
-            'description.required' => 'Vui lòng nhập mô tả ngắn cho dự án.',
-            'tech_stack_text.required' => 'Vui lòng nhập công nghệ sử dụng (cách nhau bởi dấu phẩy).',
-            'github_url.url' => 'Link GitHub phải là URL hợp lệ (ví dụ: https://github.com/...).',
-            'demo_url.url' => 'Link Demo phải là URL hợp lệ.',
-        ]);
-
-        $techStack = collect(explode(',', $validated['tech_stack_text']))
-            ->map(fn (string $item) => trim($item))
-            ->filter()
-            ->values()
-            ->all();
-
-        Project::create([
-            'title' => $validated['title'],
-            'category' => $validated['category'],
-            'description' => $validated['description'],
-            'tech_stack' => $techStack,
-            'github_url' => $validated['github_url'] ?? null,
-            'demo_url' => $validated['demo_url'] ?? null,
-            'image_path' => null,
-            'featured' => true,
-        ]);
-
-        return redirect()
-            ->to(route('portfolio.index').'#projects')
-            ->with('success', 'Đã thêm dự án mới vào danh mục!');
-    }
-
-    public function destroyProject(Project $project): RedirectResponse
-    {
-        $project->delete();
-
-        return redirect()
-            ->to(route('portfolio.index').'#projects')
-            ->with('success', 'Đã xóa dự án thành công.');
     }
 }

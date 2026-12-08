@@ -13,6 +13,7 @@
             'hobbies' => $profile->hobbies ?? [],
             'facebook' => $profile->facebook_handle,
             'discord' => $profile->discord_handle,
+            'zalo' => '0349804511',
             'email' => $profile->email,
         ];
     @endphp
@@ -43,12 +44,6 @@
             </nav>
 
             <div class="flex items-center gap-2">
-                <button type="button" data-open-modal="edit-profile-modal" class="hidden cursor-pointer items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-900/80 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:border-slate-600 hover:text-white sm:inline-flex">
-                    <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Z" />
-                    </svg>
-                    Sửa hồ sơ
-                </button>
                 <a href="mailto:{{ $profile->email }}" class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/25">
                     <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
@@ -163,6 +158,17 @@
                             <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12Z" />
                         </svg>
                         <span>Facebook</span>
+                    </a>
+
+                    {{-- Zalo Link --}}
+                    <a
+                        href="https://zalo.me/0349804511"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 rounded-xl border border-blue-500/35 bg-blue-500/15 px-4 py-2.5 text-sm font-semibold text-blue-100 transition hover:-translate-y-0.5 hover:border-blue-400 hover:bg-blue-500/25"
+                    >
+                        <span class="flex h-4 w-4 items-center justify-center rounded bg-blue-500 font-mono text-[10px] font-bold text-white">Z</span>
+                        <span>Zalo</span>
                     </a>
 
                     {{-- Email Link --}}
@@ -350,74 +356,78 @@
             </div>
         </section>
 
-        {{-- PROJECTS & LABS SECTION --}}
+        {{-- PROJECTS SECTION --}}
         <section id="projects" class="scroll-mt-24 space-y-6">
-            <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+            <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
                 <div>
-                    <p class="font-mono text-xs uppercase tracking-widest text-cyan-400">// Projects & Security Labs</p>
-                    <h2 class="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">Dự án nổi bật & Lab thực hành</h2>
+                    <p class="font-mono text-xs uppercase tracking-widest text-cyan-400">// Featured Projects</p>
+                    <h2 class="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">Dự án nổi bật</h2>
                 </div>
-                <button
-                    type="button"
-                    data-open-modal="add-project-modal"
-                    class="inline-flex cursor-pointer items-center gap-1.5 self-start rounded-xl border border-cyan-500/40 bg-cyan-500/15 px-4 py-2 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-500/25 sm:self-auto"
-                >
-                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-                    </svg>
-                    Thêm dự án mới
-                </button>
+                <p class="text-sm text-slate-400">Các nền tảng dịch vụ hạ tầng & hosting mình tham gia xây dựng.</p>
             </div>
 
             <div class="grid gap-6 md:grid-cols-2">
                 @foreach ($projects as $project)
-                    <article class="glass-panel flex flex-col overflow-hidden rounded-3xl border border-slate-800/90 transition hover:-translate-y-1 hover:border-cyan-500/40">
+                    <article class="glass-panel flex flex-col overflow-hidden rounded-3xl border {{ $project['status_type'] === 'live' ? 'border-emerald-500/35 hover:border-emerald-400/60' : 'border-amber-500/25 hover:border-amber-400/50' }} transition hover:-translate-y-1">
                         <div class="flex items-center justify-between border-b border-slate-800/80 bg-gradient-to-r from-slate-900/90 via-slate-950 to-emerald-950/30 px-6 py-4">
                             <span class="rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-cyan-300">
-                                {{ $project->category }}
+                                {{ $project['category'] }}
                             </span>
-                            <span class="font-mono text-xs text-slate-500">#{{ str_pad((string) $project->id, 2, '0', STR_PAD_LEFT) }}</span>
+                            @if ($project['status_type'] === 'live')
+                                <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/15 px-2.5 py-1 font-mono text-[11px] font-medium text-emerald-300">
+                                    <span class="relative flex h-2 w-2">
+                                        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+                                        <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400"></span>
+                                    </span>
+                                    {{ $project['status'] }}
+                                </span>
+                            @else
+                                <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-500/35 bg-amber-500/15 px-2.5 py-1 font-mono text-[11px] font-medium text-amber-300">
+                                    <span class="h-2 w-2 rounded-full bg-amber-400"></span>
+                                    {{ $project['status'] }}
+                                </span>
+                            @endif
                         </div>
 
-                        <div class="flex flex-1 flex-col justify-between space-y-4 p-6">
+                        <div class="flex flex-1 flex-col justify-between space-y-5 p-6">
                             <div>
-                                <h3 class="font-display text-xl font-bold text-white">{{ $project->title }}</h3>
-                                <p class="mt-2 text-sm leading-relaxed text-slate-400">{{ $project->description }}</p>
+                                <div class="flex items-center justify-between gap-2">
+                                    <h3 class="font-display text-2xl font-bold text-white">{{ $project['title'] }}</h3>
+                                    <span class="font-mono text-xs text-slate-500">#{{ $project['code'] }}</span>
+                                </div>
+                                <p class="mt-2.5 text-sm leading-relaxed text-slate-300/90">{{ $project['description'] }}</p>
                             </div>
 
                             <div class="space-y-4">
                                 <div class="flex flex-wrap gap-1.5">
-                                    @foreach (($project->tech_stack ?? []) as $tech)
+                                    @foreach ($project['tags'] as $tag)
                                         <span class="rounded-md border border-slate-800 bg-slate-900 px-2.5 py-0.5 font-mono text-[11px] text-emerald-300">
-                                            {{ $tech }}
+                                            {{ $tag }}
                                         </span>
                                     @endforeach
                                 </div>
 
-                                <div class="flex items-center justify-between border-t border-slate-800/80 pt-3">
-                                    <div class="flex items-center gap-3 text-xs font-medium">
-                                        @if ($project->github_url)
-                                            <a href="{{ $project->github_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-slate-300 transition hover:text-emerald-400">
-                                                <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
-                                                    <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" clip-rule="evenodd" />
-                                                </svg>
-                                                Source
-                                            </a>
-                                        @endif
-                                        @if ($project->demo_url)
-                                            <a href="{{ $project->demo_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-cyan-300 transition hover:text-cyan-200">
-                                                Live Demo ↗
-                                            </a>
-                                        @endif
-                                    </div>
-
-                                    <form action="{{ route('portfolio.projects.destroy', $project) }}" method="POST" onsubmit="return confirm('Xóa dự án này?')">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="cursor-pointer font-mono text-[11px] text-slate-500 transition hover:text-rose-400">
-                                            Xóa
-                                        </button>
-                                    </form>
+                                <div class="border-t border-slate-800/80 pt-4">
+                                    @if ($project['url'])
+                                        <a
+                                            href="{{ $project['url'] }}"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 px-5 py-2.5 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-950/50 transition hover:brightness-110 sm:w-auto"
+                                        >
+                                            <span>{{ $project['button_label'] }}</span>
+                                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                                            </svg>
+                                        </a>
+                                    @else
+                                        <span class="inline-flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-5 py-2.5 text-sm font-semibold text-amber-200 sm:w-auto">
+                                            <svg class="h-4 w-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17 17.25 21A2.652 2.652 0 0 0 21 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 1 1-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 0 0 4.486-6.336l-3.276 3.277a3.004 3.004 0 0 1-2.25-2.25l3.276-3.276a4.5 4.5 0 0 0-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437 1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008Z" />
+                                            </svg>
+                                            <span>{{ $project['button_label'] }}</span>
+                                        </span>
+                                    @endif
                                 </div>
                             </div>
                         </div>
@@ -431,7 +441,7 @@
             <div>
                 <p class="font-mono text-xs uppercase tracking-widest text-emerald-400">// Connect With Me</p>
                 <h2 class="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">Liên hệ với Đặng Minh Trí</h2>
-                <p class="mt-1 text-sm text-slate-400">Kết nối qua Facebook, bấm copy nhanh Discord hoặc gửi email trực tiếp cho mình.</p>
+                <p class="mt-1 text-sm text-slate-400">Kết nối qua Facebook, Zalo, bấm copy nhanh Discord hoặc gửi email trực tiếp cho mình.</p>
             </div>
 
             <div class="grid gap-6 lg:grid-cols-12">
@@ -478,6 +488,37 @@
                         </div>
                         <span data-copy-status class="rounded-lg border border-indigo-500/35 bg-indigo-500/15 px-2.5 py-1 font-mono text-xs text-indigo-200 transition group-hover:bg-indigo-500/25">Copy</span>
                     </button>
+
+                    {{-- Zalo Card with zalo.me link + copy --}}
+                    <div class="glass-panel flex items-center justify-between rounded-2xl border border-slate-800/90 p-5 transition hover:border-blue-500/50">
+                        <a href="https://zalo.me/0349804511" target="_blank" rel="noopener noreferrer" class="flex min-w-0 items-center gap-4">
+                            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-blue-500/35 bg-blue-500/15 font-display text-sm font-extrabold text-blue-300">
+                                Zalo
+                            </div>
+                            <div class="min-w-0">
+                                <div class="text-xs font-medium text-slate-400">Zalo</div>
+                                <div class="truncate font-mono text-sm font-semibold text-white hover:text-blue-300">0349804511</div>
+                            </div>
+                        </a>
+                        <div class="ml-2 flex shrink-0 items-center gap-1.5">
+                            <button
+                                type="button"
+                                data-copy-text="0349804511"
+                                data-copy-label="Zalo"
+                                class="cursor-pointer rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 font-mono text-xs text-slate-300 transition hover:border-blue-500/40 hover:text-blue-300"
+                            >
+                                <span data-copy-status>Copy</span>
+                            </button>
+                            <a
+                                href="https://zalo.me/0349804511"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="rounded-lg border border-blue-500/35 bg-blue-500/15 px-2.5 py-1 text-xs text-blue-200 transition hover:bg-blue-500/25"
+                            >
+                                Mở ↗
+                            </a>
+                        </div>
+                    </div>
 
                     {{-- Email Card with mailto + copy --}}
                     <div class="glass-panel flex items-center justify-between rounded-2xl border border-slate-800/90 p-5 transition hover:border-emerald-500/40">
@@ -578,15 +619,14 @@
     <footer class="mt-12 border-t border-slate-800/80 bg-slate-950/60">
         <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-6 text-xs text-slate-400 sm:flex-row sm:px-6">
             <div>
-                © {{ now()->year }} <strong class="text-white">{{ $profile->full_name }}</strong> ({{ $profile->display_name }}). Built with Laravel & Tailwind CSS.
+                © {{ now()->year }} <strong class="text-white">{{ $profile->full_name }}</strong> ({{ $profile->display_name }}).
             </div>
             <div class="flex items-center gap-4 font-mono">
                 <a href="{{ $profile->facebook_url }}" target="_blank" rel="noopener noreferrer" class="hover:text-sky-400">Facebook</a>
+                <a href="https://zalo.me/0349804511" target="_blank" rel="noopener noreferrer" class="hover:text-blue-400">Zalo: 0349804511</a>
                 <button type="button" data-copy-text="{{ $profile->discord_handle }}" data-copy-label="Discord" class="cursor-pointer hover:text-indigo-400">Discord: {{ $profile->discord_handle }}</button>
                 <a href="mailto:{{ $profile->email }}" class="hover:text-emerald-400">Email</a>
             </div>
         </div>
     </footer>
-
-    @include('portfolio.partials.modals')
 @endsection

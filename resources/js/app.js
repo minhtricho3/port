@@ -209,6 +209,7 @@ function initCyberTerminal() {
             case 'contact':
                 appendLine(
                     `Facebook : ${profileData.facebook || 'facebook.com/vhlosa'}\n` +
+                    `Zalo     : ${profileData.zalo || '0349804511'}\n` +
                     `Discord  : ${profileData.discord || 'osa_vhl'} (gõ "discord" để copy)\n` +
                     `Email    : ${profileData.email || 'triclone1234@gmail.com'}`,
                     'text-slate-200'

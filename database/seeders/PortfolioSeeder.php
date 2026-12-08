@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\Profile;
-use App\Models\Project;
 use Illuminate\Database\Seeder;
 
 class PortfolioSeeder extends Seeder
@@ -35,58 +34,5 @@ class PortfolioSeeder extends Seeder
                 'avatar_path' => null,
             ]
         );
-
-        if (Project::count() === 0) {
-            Project::insert([
-                [
-                    'title' => 'NetGuard Recon & Port Scanner',
-                    'category' => 'An ninh mạng',
-                    'description' => 'Công cụ quét cổng mạng đa luồng và phát hiện dịch vụ cơ bản phục vụ kiểm thử nội bộ (lab), hỗ trợ xuất báo cáo JSON và cảnh báo cổng mở bất thường.',
-                    'tech_stack' => json_encode(['Python', 'Socket', 'Nmap', 'Linux']),
-                    'github_url' => 'https://github.com',
-                    'demo_url' => null,
-                    'image_path' => null,
-                    'featured' => true,
-                    'created_at' => now(),
-                    'updated_at' => now(),
-                ],
-                [
-                    'title' => 'OWASP Top 10 Security Lab',
-                    'category' => 'Bảo mật',
-                    'description' => 'Bộ ghi chú thực hành và môi trường lab mô phỏng các lỗ hổng web phổ biến (SQLi, XSS, CSRF, IDOR) kèm giải pháp vá lỗi chuẩn trên PHP & Laravel.',
-                    'tech_stack' => json_encode(['Laravel', 'PHP', 'Burp Suite', 'SQLite']),
-                    'github_url' => 'https://github.com',
-                    'demo_url' => null,
-                    'image_path' => null,
-                    'featured' => true,
-                    'created_at' => now(),
-                    'updated_at' => now(),
-                ],
-                [
-                    'title' => 'Cyber Portfolio & Interactive Terminal',
-                    'category' => 'Web Dev',
-                    'description' => 'Trang portfolio cá nhân xây dựng bằng Laravel & Tailwind CSS, tích hợp terminal tương tác, liên kết bảo mật và tối ưu triển khai serverless trên Vercel.',
-                    'tech_stack' => json_encode(['Laravel', 'Tailwind CSS', 'Blade', 'JavaScript']),
-                    'github_url' => 'https://github.com',
-                    'demo_url' => null,
-                    'image_path' => null,
-                    'featured' => true,
-                    'created_at' => now(),
-                    'updated_at' => now(),
-                ],
-                [
-                    'title' => 'CTF Write-ups & Crypto Scripts',
-                    'category' => 'CTF',
-                    'description' => 'Kho tổng hợp lời giải các thử thách Web Exploitation, Forensics và Cryptography cùng bộ script giải mã tự động viết bằng Python.',
-                    'tech_stack' => json_encode(['Python', 'Bash', 'Wireshark', 'CyberChef']),
-                    'github_url' => 'https://github.com',
-                    'demo_url' => null,
-                    'image_path' => null,
-                    'featured' => true,
-                    'created_at' => now(),
-                    'updated_at' => now(),
-                ],
-            ]);
-        }
     }
 }
