@@ -63,9 +63,9 @@ class PortfolioSeeder extends Seeder
                     'updated_at' => now(),
                 ],
                 [
-                    'title' => 'Cyber Portfolio & Media Vault',
+                    'title' => 'Cyber Portfolio & Interactive Terminal',
                     'category' => 'Web Dev',
-                    'description' => 'Trang portfolio cá nhân xây dựng bằng Laravel & Tailwind CSS, tích hợp terminal tương tác, trình quản lý kho ảnh trực tiếp và tối ưu hiệu năng.',
+                    'description' => 'Trang portfolio cá nhân xây dựng bằng Laravel & Tailwind CSS, tích hợp terminal tương tác, liên kết bảo mật và tối ưu triển khai serverless trên Vercel.',
                     'tech_stack' => json_encode(['Laravel', 'Tailwind CSS', 'Blade', 'JavaScript']),
                     'github_url' => 'https://github.com',
                     'demo_url' => null,

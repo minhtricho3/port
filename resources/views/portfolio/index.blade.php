@@ -21,9 +21,11 @@
     <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-[#060a12]/80 backdrop-blur-xl">
         <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
             <a href="#top" class="group flex items-center gap-2.5">
-                <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/10 font-mono text-sm font-bold text-emerald-400 transition group-hover:border-emerald-400 group-hover:bg-emerald-500/20">
-                    TD
-                </span>
+                <img
+                    src="{{ $profile->avatar_url }}"
+                    alt="{{ $profile->full_name }}"
+                    class="h-9 w-9 rounded-xl border border-emerald-500/40 object-cover transition group-hover:border-emerald-400"
+                >
                 <div class="leading-tight">
                     <div class="font-display text-sm font-bold tracking-tight text-white">
                         {{ $profile->display_name }}
@@ -36,35 +38,23 @@
             <nav class="hidden items-center gap-1 md:flex">
                 <a href="#about" class="rounded-lg px-3 py-1.5 text-sm text-slate-300 transition hover:bg-slate-800/70 hover:text-white">Giới thiệu</a>
                 <a href="#skills" class="rounded-lg px-3 py-1.5 text-sm text-slate-300 transition hover:bg-slate-800/70 hover:text-white">Kỹ năng</a>
-                <a href="#gallery" class="rounded-lg px-3 py-1.5 text-sm text-slate-300 transition hover:bg-slate-800/70 hover:text-white">
-                    Thư viện ảnh
-                    <span class="ml-1 rounded-full bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[10px] text-emerald-300">{{ $photos->count() }}</span>
-                </a>
                 <a href="#projects" class="rounded-lg px-3 py-1.5 text-sm text-slate-300 transition hover:bg-slate-800/70 hover:text-white">Dự án</a>
                 <a href="#contact" class="rounded-lg px-3 py-1.5 text-sm text-slate-300 transition hover:bg-slate-800/70 hover:text-white">Liên hệ</a>
             </nav>
 
             <div class="flex items-center gap-2">
-                <a href="#gallery" class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/25">
-                    <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-                    </svg>
-                    Thêm ảnh
-                </a>
-                <button type="button" data-open-modal="edit-profile-modal" class="hidden items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-900/80 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:border-slate-600 hover:text-white sm:inline-flex">
+                <button type="button" data-open-modal="edit-profile-modal" class="hidden cursor-pointer items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-900/80 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:border-slate-600 hover:text-white sm:inline-flex">
                     <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Z" />
                     </svg>
                     Sửa hồ sơ
                 </button>
-                <button type="button" data-open-modal="inbox-modal" class="relative inline-flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-900/80 px-2.5 py-1.5 text-xs font-medium text-slate-300 transition hover:border-cyan-500/40 hover:text-cyan-300" title="Hộp thư lời nhắn">
-                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <a href="mailto:{{ $profile->email }}" class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/25">
+                    <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
                     </svg>
-                    @if ($messages->count() > 0)
-                        <span class="rounded-full bg-cyan-500/20 px-1.5 py-0.2 font-mono text-[10px] font-bold text-cyan-300">{{ $messages->count() }}</span>
-                    @endif
-                </button>
+                    Liên hệ
+                </a>
             </div>
         </div>
     </header>
@@ -190,33 +180,19 @@
 
             {{-- Right Profile Card + Interactive Terminal --}}
             <div class="space-y-5 lg:col-span-5">
-                {{-- Avatar & Quick Identity Card --}}
+                {{-- Static JPG Avatar & Identity Card --}}
                 <div class="glass-panel glow-emerald relative overflow-hidden rounded-3xl border border-slate-800/90 p-5">
                     <div class="flex items-center gap-4">
-                        <div class="group relative shrink-0">
-                            @if ($profile->avatar_url)
-                                <img
-                                    src="{{ $profile->avatar_url }}"
-                                    alt="{{ $profile->full_name }}"
-                                    class="h-24 w-24 rounded-2xl border-2 border-emerald-400/50 object-cover shadow-lg shadow-emerald-950/60"
-                                >
-                            @else
-                                <div class="flex h-24 w-24 items-center justify-center rounded-2xl border-2 border-emerald-500/40 bg-gradient-to-br from-emerald-500/20 via-slate-900 to-cyan-500/20 font-display text-3xl font-bold text-emerald-300 shadow-inner">
-                                    TD
-                                </div>
-                            @endif
-
-                            <button
-                                type="button"
-                                data-open-modal="avatar-modal"
-                                class="absolute -right-1.5 -bottom-1.5 flex h-8 w-8 cursor-pointer items-center justify-center rounded-xl border border-emerald-400/60 bg-slate-950 text-emerald-300 shadow-lg transition hover:scale-105 hover:bg-emerald-500 hover:text-slate-950"
-                                title="Thêm / Đổi ảnh đại diện"
+                        <div class="relative shrink-0">
+                            <img
+                                src="{{ $profile->avatar_url }}"
+                                alt="{{ $profile->full_name }}"
+                                class="h-24 w-24 rounded-2xl border-2 border-emerald-400/50 object-cover shadow-lg shadow-emerald-950/60"
                             >
-                                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 0 1 5.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 0 0-1.134-.175 2.31 2.31 0 0 1-1.64-1.055l-.822-1.316a2.192 2.192 0 0 0-1.736-1.039 48.774 48.774 0 0 0-5.232 0 2.192 2.192 0 0 0-1.736 1.039l-.821 1.316Z" />
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Z" />
-                                </svg>
-                            </button>
+                            <span class="absolute -right-1 -bottom-1 flex h-4 w-4">
+                                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+                                <span class="relative inline-flex h-4 w-4 rounded-full border-2 border-slate-950 bg-emerald-400"></span>
+                            </span>
                         </div>
 
                         <div class="min-w-0 flex-1 space-y-1.5">
@@ -227,20 +203,18 @@
                             <div class="font-mono text-xs text-slate-400">
                                 DOB: <span class="text-slate-200">{{ $profile->birthday }}</span>
                             </div>
-                            <div class="flex flex-wrap gap-2 pt-1">
+                            <div class="flex flex-wrap items-center gap-2 pt-1">
+                                <span class="inline-flex items-center gap-1 rounded-lg border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 font-mono text-[11px] text-emerald-300">
+                                    {{ $profile->display_name }}
+                                </span>
                                 <button
                                     type="button"
-                                    data-open-modal="avatar-modal"
-                                    class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-emerald-500/35 bg-emerald-500/15 px-2.5 py-1 text-xs font-medium text-emerald-300 transition hover:bg-emerald-500/25"
+                                    data-copy-text="{{ $profile->discord_handle }}"
+                                    data-copy-label="Discord"
+                                    class="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-1 font-mono text-[11px] text-indigo-200 transition hover:border-indigo-400 hover:bg-indigo-500/20"
                                 >
-                                    <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
-                                    </svg>
-                                    {{ $profile->avatar_url ? 'Đổi avatar' : 'Tải ảnh đại diện' }}
+                                    <span data-copy-status>{{ $profile->discord_handle }}</span>
                                 </button>
-                                <a href="#gallery" class="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900/70 px-2.5 py-1 text-xs font-medium text-slate-300 transition hover:border-slate-600 hover:text-white">
-                                    Kho ảnh ({{ $photos->count() }})
-                                </a>
                             </div>
                         </div>
                     </div>
@@ -298,7 +272,7 @@
             </div>
         </section>
 
-        {{-- FOCUS AREAS (SUGGESTED CYBERSECURITY SECTIONS) --}}
+        {{-- FOCUS AREAS --}}
         <section class="space-y-6">
             <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
                 <div>
@@ -376,193 +350,6 @@
             </div>
         </section>
 
-        {{-- PHOTO GALLERY & UPLOAD SECTION ("chỗ add ảnh") --}}
-        <section id="gallery" class="scroll-mt-24 space-y-7">
-            <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-                <div>
-                    <p class="font-mono text-xs uppercase tracking-widest text-emerald-400">// Media & Photo Vault</p>
-                    <h2 class="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">Thư viện ảnh & Tải ảnh lên</h2>
-                    <p class="mt-1 text-sm text-slate-400">
-                        Lưu trữ ảnh góc setup, chứng chỉ CTF, dự án hoặc ảnh cá nhân. Hỗ trợ kéo-thả, xem ảnh lớn và đặt làm avatar nhanh.
-                    </p>
-                </div>
-                <div class="flex flex-wrap gap-2">
-                    <button type="button" data-gallery-filter="all" class="cursor-pointer rounded-xl border border-emerald-500/40 bg-emerald-500/20 px-3 py-1.5 text-xs font-medium text-emerald-300 transition">
-                        Tất cả ({{ $photos->count() }})
-                    </button>
-                    @foreach ($photoCategories as $cat)
-                        <button type="button" data-gallery-filter="{{ $cat }}" class="cursor-pointer rounded-xl border border-slate-800 bg-slate-900/70 px-3 py-1.5 text-xs font-medium text-slate-400 transition hover:text-slate-200">
-                            {{ $cat }}
-                        </button>
-                    @endforeach
-                </div>
-            </div>
-
-            {{-- Upload Photo Panel --}}
-            <div class="glass-panel rounded-3xl border border-emerald-500/25 p-6">
-                <form action="{{ route('portfolio.photos.store') }}" method="POST" enctype="multipart/form-data" class="grid gap-6 lg:grid-cols-12">
-                    @csrf
-                    {{-- Drag & Drop Zone --}}
-                    <div class="lg:col-span-5">
-                        <label
-                            id="gallery-dropzone"
-                            for="gallery-photo-input"
-                            class="flex h-full min-h-[210px] cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-700 bg-slate-950/60 p-5 text-center transition hover:border-emerald-400/60 hover:bg-emerald-500/[0.04]"
-                        >
-                            <input id="gallery-photo-input" name="photo" type="file" accept="image/*" required class="hidden">
-
-                            <div id="gallery-preview-wrapper" class="mb-3 hidden w-full">
-                                <img id="gallery-preview-img" src="" alt="Preview" class="mx-auto max-h-40 rounded-xl border border-emerald-500/30 object-cover shadow-lg">
-                                <div id="gallery-preview-name" class="mt-2 truncate font-mono text-xs text-emerald-300"></div>
-                            </div>
-
-                            <div class="flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
-                                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
-                                </svg>
-                            </div>
-                            <p class="mt-3 text-sm font-semibold text-white">Kéo & thả ảnh vào đây hoặc bấm để chọn</p>
-                            <p class="mt-1 font-mono text-xs text-slate-400">Hỗ trợ JPG, PNG, WEBP, GIF • Tối đa 8MB</p>
-                        </label>
-                    </div>
-
-                    {{-- Metadata Fields --}}
-                    <div class="flex flex-col justify-between space-y-4 lg:col-span-7">
-                        <div class="grid gap-4 sm:grid-cols-2">
-                            <div>
-                                <label for="photo-title" class="mb-1.5 block text-xs font-medium text-slate-300">Tiêu đề ảnh *</label>
-                                <input
-                                    id="photo-title"
-                                    name="title"
-                                    type="text"
-                                    required
-                                    value="{{ old('title') }}"
-                                    placeholder="VD: Góc code đêm / CTF Certificate..."
-                                    class="w-full rounded-xl border border-slate-700/80 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-400 focus:outline-none"
-                                >
-                            </div>
-                            <div>
-                                <label for="photo-category" class="mb-1.5 block text-xs font-medium text-slate-300">Danh mục</label>
-                                <select
-                                    id="photo-category"
-                                    name="category"
-                                    class="w-full rounded-xl border border-slate-700/80 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white focus:border-emerald-400 focus:outline-none"
-                                >
-                                    @foreach ($photoCategories as $cat)
-                                        <option value="{{ $cat }}">{{ $cat }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                        </div>
-
-                        <div>
-                            <label for="photo-caption" class="mb-1.5 block text-xs font-medium text-slate-300">Mô tả ngắn (tuỳ chọn)</label>
-                            <textarea
-                                id="photo-caption"
-                                name="caption"
-                                rows="2"
-                                placeholder="Ghi chú thêm về bức ảnh này..."
-                                class="w-full rounded-xl border border-slate-700/80 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-400 focus:outline-none"
-                            >{{ old('caption') }}</textarea>
-                        </div>
-
-                        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-                            <label class="inline-flex cursor-pointer items-center gap-2 text-xs text-slate-300">
-                                <input type="checkbox" name="set_as_avatar" value="1" class="h-4 w-4 rounded border-slate-700 bg-slate-900 text-emerald-500 focus:ring-emerald-500">
-                                <span>Đặt ảnh này làm ảnh đại diện (Avatar) luôn</span>
-                            </label>
-
-                            <button
-                                type="submit"
-                                class="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 px-5 py-2.5 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-950/60 transition hover:brightness-110"
-                            >
-                                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
-                                </svg>
-                                Tải ảnh lên thư viện
-                            </button>
-                        </div>
-                    </div>
-                </form>
-            </div>
-
-            {{-- Gallery Grid --}}
-            @if ($photos->isEmpty())
-                <div class="glass-panel rounded-3xl border border-dashed border-slate-800 px-6 py-12 text-center">
-                    <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-slate-800 bg-slate-900/90 text-slate-500">
-                        <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Z" />
-                        </svg>
-                    </div>
-                    <h3 class="mt-4 font-display text-lg font-semibold text-white">Chưa có ảnh nào trong thư viện</h3>
-                    <p class="mx-auto mt-1 max-w-md text-sm text-slate-400">
-                        Hãy tải lên bức ảnh đầu tiên của Đặng Minh Trí ở khung phía trên (góc setup, thành tích CTF, ảnh cá nhân hoặc ảnh dự án).
-                    </p>
-                </div>
-            @else
-                <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                    @foreach ($photos as $photo)
-                        <article
-                            data-photo-card
-                            data-photo-category="{{ $photo->category }}"
-                            class="glass-panel group overflow-hidden rounded-2xl border border-slate-800/90 transition hover:-translate-y-1 hover:border-emerald-500/40"
-                        >
-                            <div class="relative aspect-[4/3] overflow-hidden bg-slate-950">
-                                <img
-                                    src="{{ $photo->image_url }}"
-                                    alt="{{ $photo->title }}"
-                                    loading="lazy"
-                                    data-lightbox-trigger
-                                    data-src="{{ $photo->image_url }}"
-                                    data-title="{{ $photo->title }}"
-                                    data-category="{{ $photo->category }}"
-                                    data-caption="{{ $photo->caption }}"
-                                    data-date="{{ $photo->created_at->format('d/m/Y H:i') }}"
-                                    class="h-full w-full cursor-zoom-in object-cover transition duration-500 group-hover:scale-105"
-                                >
-                                <span class="absolute top-3 left-3 rounded-lg border border-slate-700/80 bg-slate-950/80 px-2.5 py-1 font-mono text-[11px] text-emerald-300 backdrop-blur-md">
-                                    {{ $photo->category }}
-                                </span>
-                                @if ($profile->avatar_path === $photo->image_path)
-                                    <span class="absolute top-3 right-3 rounded-lg border border-cyan-400/50 bg-cyan-950/90 px-2 py-1 font-mono text-[10px] font-semibold text-cyan-200">
-                                        AVATAR
-                                    </span>
-                                @endif
-                            </div>
-
-                            <div class="space-y-3 p-4">
-                                <div>
-                                    <h3 class="truncate font-display text-base font-bold text-white">{{ $photo->title }}</h3>
-                                    @if ($photo->caption)
-                                        <p class="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-400">{{ $photo->caption }}</p>
-                                    @endif
-                                </div>
-
-                                <div class="flex items-center justify-between border-t border-slate-800/80 pt-3">
-                                    <span class="font-mono text-[11px] text-slate-500">{{ $photo->created_at->format('d/m/Y') }}</span>
-                                    <div class="flex items-center gap-2">
-                                        <form action="{{ route('portfolio.photos.set-avatar', $photo) }}" method="POST">
-                                            @csrf
-                                            <button type="submit" class="cursor-pointer rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1 text-[11px] font-medium text-slate-300 transition hover:border-cyan-500/40 hover:text-cyan-300">
-                                                Đặt avatar
-                                            </button>
-                                        </form>
-                                        <form action="{{ route('portfolio.photos.destroy', $photo) }}" method="POST" onsubmit="return confirm('Xóa ảnh này khỏi thư viện?')">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="cursor-pointer rounded-lg border border-rose-500/30 bg-rose-500/10 px-2.5 py-1 text-[11px] font-medium text-rose-300 transition hover:bg-rose-500/20">
-                                                Xóa
-                                            </button>
-                                        </form>
-                                    </div>
-                                </div>
-                            </div>
-                        </article>
-                    @endforeach
-                </div>
-            @endif
-        </section>
-
         {{-- PROJECTS & LABS SECTION --}}
         <section id="projects" class="scroll-mt-24 space-y-6">
             <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
@@ -585,21 +372,12 @@
             <div class="grid gap-6 md:grid-cols-2">
                 @foreach ($projects as $project)
                     <article class="glass-panel flex flex-col overflow-hidden rounded-3xl border border-slate-800/90 transition hover:-translate-y-1 hover:border-cyan-500/40">
-                        @if ($project->image_url)
-                            <div class="relative aspect-[16/9] overflow-hidden bg-slate-950">
-                                <img src="{{ $project->image_url }}" alt="{{ $project->title }}" class="h-full w-full object-cover">
-                                <span class="absolute top-3 left-3 rounded-lg border border-cyan-500/40 bg-slate-950/85 px-2.5 py-1 font-mono text-[11px] font-semibold text-cyan-300">
-                                    {{ $project->category }}
-                                </span>
-                            </div>
-                        @else
-                            <div class="flex items-center justify-between border-b border-slate-800/80 bg-gradient-to-r from-slate-900/90 via-slate-950 to-emerald-950/30 px-6 py-4">
-                                <span class="rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-cyan-300">
-                                    {{ $project->category }}
-                                </span>
-                                <span class="font-mono text-xs text-slate-500">#{{ str_pad((string) $project->id, 2, '0', STR_PAD_LEFT) }}</span>
-                            </div>
-                        @endif
+                        <div class="flex items-center justify-between border-b border-slate-800/80 bg-gradient-to-r from-slate-900/90 via-slate-950 to-emerald-950/30 px-6 py-4">
+                            <span class="rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 font-mono text-[11px] font-semibold text-cyan-300">
+                                {{ $project->category }}
+                            </span>
+                            <span class="font-mono text-xs text-slate-500">#{{ str_pad((string) $project->id, 2, '0', STR_PAD_LEFT) }}</span>
+                        </div>
 
                         <div class="flex flex-1 flex-col justify-between space-y-4 p-6">
                             <div>
@@ -653,7 +431,7 @@
             <div>
                 <p class="font-mono text-xs uppercase tracking-widest text-emerald-400">// Connect With Me</p>
                 <h2 class="mt-1 font-display text-2xl font-bold text-white sm:text-3xl">Liên hệ với Đặng Minh Trí</h2>
-                <p class="mt-1 text-sm text-slate-400">Kết nối qua Facebook, bấm copy nhanh Discord hoặc gửi email / lời nhắn trực tiếp bên dưới.</p>
+                <p class="mt-1 text-sm text-slate-400">Kết nối qua Facebook, bấm copy nhanh Discord hoặc gửi email trực tiếp cho mình.</p>
             </div>
 
             <div class="grid gap-6 lg:grid-cols-12">
@@ -725,45 +503,72 @@
                     </div>
                 </div>
 
-                {{-- Direct Message Form --}}
-                <div class="glass-panel rounded-3xl border border-slate-800/90 p-6 lg:col-span-7">
-                    <div class="mb-4 flex items-center justify-between">
-                        <h3 class="font-display text-lg font-bold text-white">Gửi lời nhắn nhanh</h3>
-                        <button type="button" data-open-modal="inbox-modal" class="cursor-pointer font-mono text-xs text-cyan-400 hover:underline">
-                            Xem hộp thư ({{ $messages->count() }})
-                        </button>
+                {{-- Work Inquiry Mail Card --}}
+                <div class="glass-panel glow-emerald flex flex-col justify-between rounded-3xl border border-emerald-500/25 p-6 sm:p-8 lg:col-span-7">
+                    <div class="space-y-4">
+                        <div class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-xs text-emerald-300">
+                            <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+                            WORK & COLLABORATION
+                        </div>
+
+                        <h3 class="font-display text-2xl font-bold text-white">
+                            Cần liên hệ công việc hãy gửi thông tin đến mail mình.
+                        </h3>
+
+                        <p class="text-sm leading-relaxed text-slate-300">
+                            Nếu bạn có nhu cầu trao đổi công việc, hợp tác dự án web, kiểm thử bảo mật hoặc kết nối học hỏi, vui lòng gửi thông tin chi tiết qua email bên dưới — mình sẽ phản hồi sớm nhất có thể.
+                        </p>
+
+                        <div class="rounded-2xl border border-slate-800 bg-slate-950/75 p-4">
+                            <div class="font-mono text-[11px] uppercase tracking-wider text-slate-400">Email nhận thông tin công việc</div>
+                            <div class="mt-1 break-all font-mono text-lg font-bold text-emerald-300">
+                                {{ $profile->email }}
+                            </div>
+                        </div>
+
+                        <ul class="grid gap-2 pt-1 text-xs text-slate-400 sm:grid-cols-2">
+                            <li class="flex items-center gap-2">
+                                <span class="h-1.5 w-1.5 rounded-full bg-cyan-400"></span>
+                                Mô tả ngắn về công việc / dự án
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="h-1.5 w-1.5 rounded-full bg-cyan-400"></span>
+                                Yêu cầu kỹ thuật & thời gian dự kiến
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                                Thông tin liên hệ phản hồi của bạn
+                            </li>
+                            <li class="flex items-center gap-2">
+                                <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                                Hoặc nhắn nhanh qua Discord: <span class="font-mono text-slate-200">{{ $profile->discord_handle }}</span>
+                            </li>
+                        </ul>
                     </div>
 
-                    <form action="{{ route('portfolio.messages.store') }}" method="POST" class="space-y-4">
-                        @csrf
-                        <div class="grid gap-4 sm:grid-cols-2">
-                            <div>
-                                <label for="sender_name" class="mb-1.5 block text-xs font-medium text-slate-300">Tên của bạn *</label>
-                                <input id="sender_name" name="sender_name" type="text" required value="{{ old('sender_name') }}" placeholder="Nguyễn Văn A" class="w-full rounded-xl border border-slate-700/80 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-400 focus:outline-none">
-                            </div>
-                            <div>
-                                <label for="sender_email" class="mb-1.5 block text-xs font-medium text-slate-300">Email liên hệ *</label>
-                                <input id="sender_email" name="sender_email" type="email" required value="{{ old('sender_email') }}" placeholder="ban@example.com" class="w-full rounded-xl border border-slate-700/80 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-400 focus:outline-none">
-                            </div>
-                        </div>
-
-                        <div>
-                            <label for="subject" class="mb-1.5 block text-xs font-medium text-slate-300">Chủ đề</label>
-                            <input id="subject" name="subject" type="text" value="{{ old('subject') }}" placeholder="Trao đổi về dự án / Bảo mật / Giao lưu..." class="w-full rounded-xl border border-slate-700/80 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-400 focus:outline-none">
-                        </div>
-
-                        <div>
-                            <label for="message" class="mb-1.5 block text-xs font-medium text-slate-300">Nội dung *</label>
-                            <textarea id="message" name="message" rows="3" required placeholder="Nhập lời nhắn gửi tới Đặng Minh Trí..." class="w-full rounded-xl border border-slate-700/80 bg-slate-950/80 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-400 focus:outline-none">{{ old('message') }}</textarea>
-                        </div>
-
-                        <button type="submit" class="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-emerald-400">
+                    <div class="mt-6 flex flex-wrap items-center gap-3 pt-2">
+                        <a
+                            href="mailto:{{ $profile->email }}?subject={{ rawurlencode('[Liên hệ công việc] - Gửi Đặng Minh Trí') }}"
+                            class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 px-5 py-2.5 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-950/60 transition hover:brightness-110"
+                        >
                             <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12Zm0 0h7.5" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25h-15a2.25 2.25 0 0 1-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25m19.5 0v.243a2.25 2.25 0 0 1-1.07 1.916l-7.5 4.615a2.25 2.25 0 0 1-2.36 0L3.32 8.91a2.25 2.25 0 0 1-1.07-1.916V6.75" />
                             </svg>
-                            Gửi lời nhắn
+                            Gửi email ngay
+                        </a>
+
+                        <button
+                            type="button"
+                            data-copy-text="{{ $profile->email }}"
+                            data-copy-label="Email"
+                            class="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-emerald-400/50 hover:text-emerald-300"
+                        >
+                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0 0 13.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 0 1-.75.75H9a.75.75 0 0 1-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 0 1-2.25 2.25H6.75A2.25 2.25 0 0 1 4.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 0 1 1.927-.184" />
+                            </svg>
+                            <span data-copy-status>Sao chép email</span>
                         </button>
-                    </form>
+                    </div>
                 </div>
             </div>
         </section>
