@@ -31,6 +31,6 @@ class Profile extends Model
 
     public function getAvatarUrlAttribute(): string
     {
-        return '/images/avatar.jpg';
+        return '/images/avt.jpg';
     }
 }
